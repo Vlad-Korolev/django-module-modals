@@ -1,0 +1,10 @@
+{% comment %}
+django_modules/modals/templates/modals/components/list.html
+   Все модальные окна из контекста страницы.
+   Параметры: modals
+   Слоты: —
+{% endcomment %}
+
+{% for modal in modals %}
+    {% include "modals/components/container.html" with modal=modal %}
+{% endfor %}

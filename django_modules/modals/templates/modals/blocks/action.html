@@ -1,0 +1,56 @@
+{% comment %}
+django_modules/modals/templates/modals/blocks/action.html
+   Пункт меню действий модального окна: закрытие, ссылка, HTMX, копирование.
+   Параметры: action, modal
+   Слоты: —
+{% endcomment %}
+
+{% if action.dismiss %}
+
+    {# Кнопка «Закрыть» — закрывает модалку #}
+    <button type="button"
+            class="dropdown-item {{ action.css_class }}"
+            data-bs-dismiss="modal">
+        <i class="bi {{ action.icon }} me-2"></i>{{ action.title }}
+    </button>
+
+{% elif action.url %}
+
+    {# Ссылка (обычная или в новой вкладке) #}
+    <a href="{{ action.url }}"
+       class="dropdown-item {{ action.css_class }}"
+       {% if action.open_new_tab %}target="_blank" rel="noopener"{% endif %}>
+        <i class="bi {{ action.icon }} me-2"></i>{{ action.title }}
+    </a>
+
+{% elif action.hx_get %}
+
+    {# HTMX-запрос #}
+    <button type="button"
+            class="dropdown-item {{ action.css_class }}"
+            hx-get="{{ action.hx_get }}"
+            hx-target="{% if action.hx_target %}{{ action.hx_target }}{% else %}#{{ modal.content_id }}{% endif %}"
+            hx-swap="{{ action.hx_swap }}"
+            {% if action.confirm %}hx-confirm="{{ action.confirm }}"{% endif %}>
+        <i class="bi {{ action.icon }} me-2"></i>{{ action.title }}
+    </button>
+
+{% elif action.copy_text %}
+
+    {# Копирование в буфер (глобальный copy.js) #}
+    <button type="button"
+            class="dropdown-item {{ action.css_class }}"
+            data-copy-text="{{ action.copy_text }}">
+        <i class="bi {{ action.icon }} me-2"></i>{{ action.title }}
+    </button>
+
+{% elif action.on_click %}
+
+    {# Кастомный JS-обработчик (устаревшая опция, оставлена для совместимости) #}
+    <button type="button"
+            class="dropdown-item {{ action.css_class }}"
+            onclick="{{ action.on_click }}">
+        <i class="bi {{ action.icon }} me-2"></i>{{ action.title }}
+    </button>
+
+{% endif %}

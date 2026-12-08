@@ -1,0 +1,75 @@
+{% comment %}
+django_modules/modals/templates/modals/components/container.html
+   Модальное окно Bootstrap: шапка, тело, футер и загрузка по HTMX.
+   Параметры: modal
+   Слоты: static_template, footer_template
+{% endcomment %}
+
+<div class="modal fade"
+     id="{{ modal.id }}"
+     tabindex="-1"
+     aria-labelledby="{{ modal.id }}-label"
+     aria-hidden="true"
+     data-bs-backdrop="{{ modal.backdrop|default:'true' }}"
+     {% if not modal.keyboard %}data-bs-keyboard="false"{% endif %}
+     {% if modal.mode == "htmx" and modal.on_hidden_reset and modal.show_spinner %}data-modal-reset="1" data-modal-content="{{ modal.content_id }}" data-modal-loader="{{ modal.id }}-loader"{% endif %}>
+
+    <div class="modal-dialog {{ modal.size }}
+                {% if modal.scrollable %}modal-dialog-scrollable{% endif %}
+                {% if modal.centered %}modal-dialog-centered{% endif %}
+                {% if modal.fullscreen %}modal-fullscreen-{{ modal.fullscreen }}-down{% endif %}">
+
+        <div class="modal-content">
+
+            {# ===== HEADER ===== #}
+            <div class="modal-header">
+
+                {# Левая часть — пользовательский контент (может быть заменена через OOB) #}
+                <div id="{{ modal.header_id }}" class="d-flex align-items-center gap-2 flex-grow-1">
+                    {% if modal.icon %}
+                        <i class="bi {{ modal.icon }} fs-5"></i>
+                    {% endif %}
+                    {% if modal.title %}
+                        <h5 class="modal-title" id="{{ modal.id }}-label">{{ modal.title }}</h5>
+                    {% endif %}
+                </div>
+
+                {# Правая часть — actions (может быть заменена через OOB) #}
+                <div id="{{ modal.header_id }}-actions" class="d-flex align-items-center gap-1">
+                    {% if modal.actions %}
+                        {% include "modals/components/actions.html" with modal=modal %}
+                    {% endif %}
+                </div>
+                {# Крестик «Закрыть» — всегда в контейнере, не заменяется #}
+                {% if modal.show_close %}
+                    <button type="button"
+                            class="btn-close ms-2"
+                            data-bs-dismiss="modal"
+                            aria-label="Закрыть"></button>
+                {% endif %}
+
+            </div>
+
+            {# ===== BODY ===== #}
+            <div id="{{ modal.content_id }}" class="modal-body">
+                {% if modal.mode == "static" and modal.static_template %}
+                    {% include modal.static_template with static_context=modal.static_context %}
+                {% elif modal.mode == "htmx" and modal.show_spinner %}
+                    {% include "modals/components/loader.html" %}
+                {% endif %}
+            </div>
+
+            {# ===== FOOTER ===== #}
+            <div id="{{ modal.footer_id }}" class="modal-footer">
+                {% if modal.footer_template %}
+                    {% include modal.footer_template with footer_context=modal.footer_context %}
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% if modal.mode == "htmx" and modal.on_hidden_reset and modal.show_spinner %}
+    <template id="{{ modal.id }}-loader">{% include "modals/components/loader.html" %}</template>
+{% endif %}

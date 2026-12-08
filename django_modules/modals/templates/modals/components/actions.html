@@ -1,0 +1,25 @@
+{% comment %}
+django_modules/modals/templates/modals/components/actions.html
+   Выпадающее меню действий в шапке модального окна.
+   Параметры: modal
+   Слоты: —
+{% endcomment %}
+
+{% load modals_tags %}
+
+<div class="dropdown">
+    <button class="btn btn-light btn-sm rounded-3"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            title="Действия">
+        <i class="bi bi-three-dots-vertical"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        {% for action in modal.actions %}
+            {% if request.user|has_perm:action.permission %}
+                {% include "modals/blocks/action.html" with action=action modal=modal %}
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
