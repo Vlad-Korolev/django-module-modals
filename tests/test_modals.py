@@ -6,7 +6,7 @@ from django.template.loader import render_to_string
 from django.test import RequestFactory, override_settings
 from django.views.generic import TemplateView
 
-from django_modules.modals import (
+from django_module.modals import (
     ModalAction,
     ModalConfig,
     ModalMixin,

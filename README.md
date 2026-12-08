@@ -23,7 +23,7 @@
 ## Состав
 
 ```text
-django_modules/modals/
+django_module/modals/
 ├── config.py             # ModalConfig, ModalAction
 ├── actions.py            # action_refresh/edit/delete/copy/open/history/close
 ├── mixins.py             # ModalMixin
@@ -39,13 +39,13 @@ django_modules/modals/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-modals @ git+https://github.com/Vlad-Korolev/django-module-modals.git@v1.0.1"
+pip install "django-module-modals @ git+https://github.com/Vlad-Korolev/django-module-modals.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
-INSTALLED_APPS += ["django_modules.modals"]
+INSTALLED_APPS += ["django_module.modals"]
 ```
 
 В `base.html` в конце `<body>`:
@@ -71,7 +71,7 @@ DM_MODALS_CONTEXT_KEYS = ("global_modals", "guide_modals", "modals")
 
 ```python
 from django.views.generic import DetailView
-from django_modules.modals import ModalMixin, action_delete, action_refresh
+from django_module.modals import ModalMixin, action_delete, action_refresh
 
 class PrefixDetailView(ModalMixin, DetailView):
     model = Prefix
@@ -196,7 +196,7 @@ pytest tests/test_modals.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.modals...` → `django_modules.modals...`.
+Импорты: `apps.extensions.modals...` → `django_module.modals...`.
 
 Старые пути шаблонов:
 

@@ -1,4 +1,4 @@
-# django_modules/modals/templatetags/modals_tags.py
+# django_module/modals/templatetags/modals_tags.py
 """Шаблонные теги и фильтры расширения modals."""
 
 from django import template

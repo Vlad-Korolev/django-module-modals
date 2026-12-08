@@ -1,4 +1,4 @@
-# django_modules/modals/config.py
+# django_module/modals/config.py
 """Конфигурация модальных окон расширения modals."""
 
 from dataclasses import dataclass, field

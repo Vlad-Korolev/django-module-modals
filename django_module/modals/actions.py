@@ -1,4 +1,4 @@
-# django_modules/modals/actions.py
+# django_module/modals/actions.py
 """Типовые фабрики кнопок действий для модальных окон."""
 
 from .config import ModalAction
