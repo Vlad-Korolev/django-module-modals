@@ -1,6 +1,6 @@
-# django_module/modals/__init__.py
+﻿# modals/__init__.py
 """Публичный API расширения modals."""
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 
 from .actions import (
@@ -27,3 +27,4 @@ __all__ = [
     "action_open",
     "action_refresh",
 ]
+

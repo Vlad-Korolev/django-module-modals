@@ -1,4 +1,4 @@
-# django_module/modals/config.py
+﻿# modals/config.py
 """Конфигурация модальных окон расширения modals."""
 
 from dataclasses import dataclass, field
@@ -205,3 +205,4 @@ class ModalConfig:
         data["header_id"] = self.header_id
         data["footer_id"] = self.footer_id
         return data
+

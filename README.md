@@ -1,7 +1,6 @@
-# modals — модальные окна Bootstrap
+﻿# modals — модальные окна Bootstrap
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Остальные модули не нужны.
+> Готовое к копированию Django-приложение: папка `modals/` копируется в `apps/modules/modals/`.
 
 Декларативные модальные окна Bootstrap 5: конфигурация в Python, единый
 рендер `{% modals %}` в `base.html`, загрузка содержимого по HTMX, спиннер,
@@ -23,7 +22,7 @@
 ## Состав
 
 ```text
-django_module/modals/
+modals/
 ├── config.py             # ModalConfig, ModalAction
 ├── actions.py            # action_refresh/edit/delete/copy/open/history/close
 ├── mixins.py             # ModalMixin
@@ -34,44 +33,35 @@ django_module/modals/
 └── static/modals/js/reset.js
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `modals/` из этого репозитория в `apps/modules/modals/`
+проекта:
 
-```bash
-pip install "django-module-modals @ git+https://github.com/Vlad-Korolev/django-module-modals.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\modals" "D:\path\to\project\apps\modules\modals"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.modals"]
+INSTALLED_APPS += ["apps.modules.modals"]
 ```
 
-В `base.html` в конце `<body>`:
-
-```django
-{% load modals_tags %}
-{% modals %}
-
-<script src="{% static 'modals/js/reset.js' %}" defer></script>
-```
-
-Тег `{% modals %}` обязателен: все окна рендерятся один раз, своей вёрстки
-`modal fade` в приложениях быть не должно.
-
-По умолчанию тег берёт окна из контекста `modals`. Глобальные окна проекта
-добавляются настройкой:
+Импорты в проекте:
 
 ```python
-DM_MODALS_CONTEXT_KEYS = ("global_modals", "guide_modals", "modals")
+from apps.modules.modals import ...
 ```
+
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 ## Использование
 
 ```python
 from django.views.generic import DetailView
-from django_module.modals import ModalMixin, action_delete, action_refresh
+from apps.modules.modals import ModalMixin, action_delete, action_refresh
 
 class PrefixDetailView(ModalMixin, DetailView):
     model = Prefix
@@ -191,12 +181,13 @@ ModalConfig(
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_modals.py
 ```
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.modals...` → `django_module.modals...`.
+Импорты: `apps.extensions.modals...` → `apps.modules.modals...`.
 
 Старые пути шаблонов:
 
@@ -208,6 +199,13 @@ pytest tests/test_modals.py
 В `base.html` добавьте `modals/js/reset.js`; старый inline-сброс из
 `container.html` больше не используется.
 
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
+
 ## Ограничения
 
 - Один `id` — одно окно на странице.
@@ -215,3 +213,4 @@ pytest tests/test_modals.py
   `hx-get` и `hx-target="#<id>-content"`.
 - `footer_template` нужен только для статических окон; для форм футер
   приходит OOB-заменой.
+

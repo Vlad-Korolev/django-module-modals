@@ -1,4 +1,4 @@
-# django_module/modals/actions.py
+﻿# modals/actions.py
 """Типовые фабрики кнопок действий для модальных окон."""
 
 from .config import ModalAction
@@ -184,3 +184,4 @@ def action_close(
         dismiss=True,
         permission=permission,
     )
+

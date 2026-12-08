@@ -1,4 +1,4 @@
-# django_module/modals/templatetags/modals_tags.py
+﻿# modals/templatetags/modals_tags.py
 """Шаблонные теги и фильтры расширения modals."""
 
 from django import template
@@ -52,3 +52,4 @@ def modals(context):
     data = context.flatten()
     data["modals"] = modal_list
     return render_to_string("modals/components/list.html", data)
+
